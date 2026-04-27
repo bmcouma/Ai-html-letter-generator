@@ -1,6 +1,5 @@
 """
 AI HTML Letter Generator
-Teklini Technologies — github.com/bmcouma
 
 Constraint-guided AI rendering system with structural integrity guarantees.
 Claude API handles design. Content injection is handled by LocalInjector or Manus API.
@@ -27,6 +26,7 @@ load_dotenv()
 
 
 def validate_environment():
+    """Validate required environment variables."""
     missing = []
     if not os.getenv("ANTHROPIC_API_KEY"):
         missing.append("ANTHROPIC_API_KEY")
@@ -39,94 +39,126 @@ def validate_environment():
 
 
 def print_banner():
+    """Print the application banner."""
     print("""
 ╔══════════════════════════════════════════════════════════════╗
-║  AI HTML Letter Generator                                    ║
-║  Teklini Technologies | github.com/bmcouma                   ║
-║  Constraint-guided AI rendering with structural guarantees   ║
+║                    AI HTML Letter Generator                   ║
+║        Constraint-guided AI rendering with guarantees        ║
 ╚══════════════════════════════════════════════════════════════╝
 """)
 
 
-def interactive_mode() -> dict:
-    print("No arguments provided. Running in interactive mode.\n")
-
+def get_count() -> int:
+    """Get the number of letters to generate from user input."""
     while True:
         try:
             count = int(input("How many letters do you want to generate? [1-50]: ").strip())
             if 1 <= count <= 50:
-                break
+                return count
             print("Please enter a number between 1 and 50.")
         except ValueError:
             print("Please enter a valid number.")
 
+
+def get_injector() -> str:
+    """Get the injector backend from user input."""
     print("\nInjector backend:")
     print("  1. local  — Fast, deterministic, built-in (default)")
     print("  2. manus  — Manus.im API (requires MANUS_API_KEY in .env)")
     backend_choice = input("Choose injector [1/2, default=1]: ").strip()
-    injector = "manus" if backend_choice == "2" else "local"
+    return "manus" if backend_choice == "2" else "local"
 
+
+def get_color_preference() -> str | None:
+    """Get the color palette preference from user input."""
     print("\nAvailable color palette styles:")
     for i, p in enumerate(COLOR_PALETTES, 1):
         print(f"  {i}. {p['name']}")
     color_input = input("Enter a palette name or part of it (press Enter to randomize): ").strip()
-    color_preference = color_input if color_input else None
+    return color_input if color_input else None
 
+
+def get_layout_preference() -> str | None:
+    """Get the layout style preference from user input."""
     print("\nAvailable layout styles:")
     for style in LAYOUT_STYLES:
         print(f"  - {style}")
     layout_input = input("Enter a layout style (press Enter to randomize): ").strip()
-    layout_preference = layout_input if layout_input in LAYOUT_STYLES else None
+    return layout_input if layout_input in LAYOUT_STYLES else None
 
+
+def get_spacing_preference() -> str | None:
+    """Get the spacing preference from user input."""
     print("\nSpacing options: compact | balanced | spacious")
     spacing_input = input("Choose spacing (press Enter to randomize): ").strip().lower()
-    spacing_preference = spacing_input if spacing_input in SPACING_SCALES else None
+    return spacing_input if spacing_input in SPACING_SCALES else None
 
+
+def get_strict_mode() -> bool:
+    """Get the strict mode setting from user input."""
     print("\nValidation mode:")
     print("  standard — Errors block. Warnings are logged.")
     print("  strict   — Errors AND warnings block.")
     strict_input = input("Mode [standard/strict, default=standard]: ").strip().lower()
-    strict = strict_input == "strict"
+    return strict_input == "strict"
 
+
+def get_max_retries() -> int:
+    """Get the max retries setting from user input."""
     max_retries_input = input("Max retries per letter [1-8, default=4]: ").strip()
     try:
         max_retries = int(max_retries_input)
-        max_retries = max(1, min(8, max_retries))
+        return max(1, min(8, max_retries))
     except ValueError:
-        max_retries = 4
+        return 4
 
-    export_audit = input("Export audit log as JSON? [y/N]: ").strip().lower() == "y"
 
+def get_export_audit() -> bool:
+    """Get the export audit setting from user input."""
+    return input("Export audit log as JSON? [y/N]: ").strip().lower() == "y"
+
+
+def confirm_settings(settings: dict) -> None:
+    """Display and confirm the settings."""
     print(f"\nConfiguration:")
-    print(f"  Letters:     {count}")
-    print(f"  Injector:    {injector}")
-    print(f"  Color:       {color_preference or 'random'}")
-    print(f"  Layout:      {layout_preference or 'random'}")
-    print(f"  Spacing:     {spacing_preference or 'random'}")
-    print(f"  Mode:        {'strict' if strict else 'standard'}")
-    print(f"  Max retries: {max_retries}")
-    print(f"  Audit JSON:  {'yes' if export_audit else 'no'}")
+    print(f"  Letters:     {settings['count']}")
+    print(f"  Injector:    {settings['injector']}")
+    print(f"  Color:       {settings.get('color_preference') or 'random'}")
+    print(f"  Layout:      {settings.get('layout_preference') or 'random'}")
+    print(f"  Spacing:     {settings.get('spacing_preference') or 'random'}")
+    print(f"  Mode:        {settings.get('mode', 'api').upper()} ({'strict' if settings.get('strict') else 'standard'})")
+    print(f"  Max retries: {settings.get('max_retries', 4)}")
+    print(f"  Audit JSON:  {'yes' if settings.get('export_audit') else 'no'}")
 
     confirm = input("\nStart generation? [Y/n]: ").strip().lower()
     if confirm == "n":
         print("Cancelled.")
         sys.exit(0)
 
-    return {
-        "count":             count,
-        "injector":          injector,
-        "color_preference":  color_preference,
-        "layout_preference": layout_preference,
-        "spacing_preference": spacing_preference,
-        "strict":            strict,
-        "max_retries":       max_retries,
-        "export_audit":      export_audit,
+
+def interactive_mode() -> dict:
+    """Run interactive mode to gather user settings."""
+    print("No arguments provided. Running in interactive mode.\n")
+
+    settings = {
+        "count": get_count(),
+        "injector": get_injector(),
+        "color_preference": get_color_preference(),
+        "layout_preference": get_layout_preference(),
+        "spacing_preference": get_spacing_preference(),
+        "strict": get_strict_mode(),
+        "max_retries": get_max_retries(),
+        "export_audit": get_export_audit(),
     }
+
+    confirm_settings(settings)
+    return settings
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
-        description="AI HTML Letter Generator — Teklini Technologies",
+        description="AI HTML Letter Generator",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -150,8 +182,8 @@ Examples:
                         help="Spacing scale: compact | balanced | spacious")
     parser.add_argument("--strict", action="store_true",
                         help="Strict mode: warnings also cause rejection (default: warnings pass)")
-    parser.add_argument("--max-retries", type=int, default=4,
-                        help="Max design attempts per letter (default: 4, max: 8)")
+    parser.add_argument("--mode", choices=["api", "mock"], default="api",
+                        help="Generation mode: api (uses Claude) or mock (local templates, default: api)")
     parser.add_argument("--export-audit", action="store_true",
                         help="Export full audit log as structured JSON after batch completes")
     parser.add_argument("--dry-run", action="store_true",
@@ -180,32 +212,42 @@ def export_audit_json(results: list):
     print(f"Audit JSON: {path}")
 
 
+def get_settings(args: argparse.Namespace) -> dict:
+    """Get settings from command-line arguments or interactive mode."""
+    if args.count:
+        return {
+            "count": args.count,
+            "injector": args.injector,
+            "color_preference": args.color,
+            "layout_preference": args.layout,
+            "spacing_preference": args.spacing,
+            "strict": args.strict,
+            "max_retries": max(1, min(8, getattr(args, 'max_retries', 4))),
+            "export_audit": getattr(args, 'export_audit', False),
+            "mode": getattr(args, 'mode', 'api'),
+        }
+    else:
+        settings = interactive_mode()
+        settings["mode"] = "api"  # Default for interactive mode
+        return settings
+
+
 def main():
+    """Main entry point."""
     print_banner()
     validate_environment()
 
     args = parse_args()
 
-    if args.count:
-        settings = {
-            "count":             args.count,
-            "injector":          args.injector,
-            "color_preference":  args.color,
-            "layout_preference": args.layout,
-            "spacing_preference": args.spacing,
-            "strict":            args.strict,
-            "max_retries":       max(1, min(8, args.max_retries)),
-            "export_audit":      args.export_audit,
-        }
-    else:
-        settings = interactive_mode()
-
     if args.dry_run:
+        settings = get_settings(args)
         print("\nDry run complete. Environment and settings are valid.")
         print(f"Settings: {json.dumps({k: v for k, v in settings.items()}, indent=2)}")
         sys.exit(0)
 
-    # Pass strict and max_retries into the batch
+    settings = get_settings(args)
+
+    # Generate the batch
     results = generate_batch(
         count=settings["count"],
         content=DEFAULT_CONTENT,
@@ -215,6 +257,7 @@ def main():
         spacing_preference=settings.get("spacing_preference"),
         strict=settings.get("strict", False),
         max_retries=settings.get("max_retries", 4),
+        mode=settings.get("mode", "api"),
     )
 
     if settings.get("export_audit"):

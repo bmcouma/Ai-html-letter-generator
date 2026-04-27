@@ -1,6 +1,5 @@
 """
 Design Presets for AI HTML Letter Generator
-Teklini Technologies — github.com/bmcouma
 
 Controls all variation parameters injected into Claude prompts.
 Claude styles within these constraints. It never defines structure.

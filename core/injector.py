@@ -1,5 +1,6 @@
 """
-Content Injector — Teklini Technologies
+Content Injector — Handles dynamic content insertion into generated HTML templates.
+
 Abstract injection layer. LocalInjector runs by default.
 ManusInjector wraps the Manus.im API as a drop-in replacement.
 Swap backends without changing any other system component.

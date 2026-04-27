@@ -1,1 +1,1 @@
-# Teklini Technologies
+# Configuration module

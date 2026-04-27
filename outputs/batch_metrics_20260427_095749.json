@@ -1,0 +1,42 @@
+{
+  "batch_id": "20260427_095749",
+  "generated_at": "2026-04-27T09:57:49.087408",
+  "summary": {
+    "total": 1,
+    "success": 1,
+    "failed": 0,
+    "success_rate_pct": 100.0
+  },
+  "retry_behavior": {
+    "avg_retries": 2.0,
+    "max_retries_hit": 1,
+    "single_attempt_wins": 0,
+    "distribution": {
+      "2": 1
+    }
+  },
+  "rejection_analysis": {
+    "total_rejections": 1,
+    "duplicate_rejections": 0,
+    "fingerprint_collision_pct": 0.0,
+    "reason_frequency": {
+      "Design too similar to a previously generated letter.": 1
+    }
+  },
+  "state_distribution": {
+    "FINALIZED": 1
+  },
+  "design_entropy": {
+    "composite_score": 1.0,
+    "label": "Excellent",
+    "dimensions": {
+      "palette_diversity": 1.0,
+      "layout_diversity": 1.0,
+      "font_diversity": 1.0,
+      "step_style_diversity": 1.0,
+      "spacing_diversity": 1.0,
+      "button_diversity": 1.0
+    },
+    "letters_scored": 1
+  }
+}

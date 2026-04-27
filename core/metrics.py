@@ -1,6 +1,5 @@
 """
-Metrics Engine — Teklini Technologies
-Aggregates batch generation outcomes into a structured, exportable report.
+Metrics Engine — Aggregates batch generation outcomes into structured reports.
 
 Metrics make the system measurable, not just functional.
 A system that cannot report on its own behavior cannot be improved.

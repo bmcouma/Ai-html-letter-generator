@@ -1,0 +1,40 @@
+{
+  "batch_id": "20260427_100543",
+  "generated_at": "2026-04-27T10:05:43.867258",
+  "summary": {
+    "total": 3,
+    "success": 3,
+    "failed": 0,
+    "success_rate_pct": 100.0
+  },
+  "retry_behavior": {
+    "avg_retries": 1.0,
+    "max_retries_hit": 3,
+    "single_attempt_wins": 3,
+    "distribution": {
+      "1": 3
+    }
+  },
+  "rejection_analysis": {
+    "total_rejections": 0,
+    "duplicate_rejections": 0,
+    "fingerprint_collision_pct": 0.0,
+    "reason_frequency": {}
+  },
+  "state_distribution": {
+    "FINALIZED": 3
+  },
+  "design_entropy": {
+    "composite_score": 0.945,
+    "label": "Excellent",
+    "dimensions": {
+      "palette_diversity": 1.0,
+      "layout_diversity": 1.0,
+      "font_diversity": 1.0,
+      "step_style_diversity": 1.0,
+      "spacing_diversity": 0.667,
+      "button_diversity": 1.0
+    },
+    "letters_scored": 3
+  }
+}

@@ -1,6 +1,5 @@
 """
-Generator — Teklini Technologies
-Orchestrates the full letter generation pipeline using an event-driven state machine.
+Generator — Orchestrates the full letter generation pipeline using an event-driven state machine.
 
 Each letter runs through a fixed state graph:
   PENDING → GENERATING → GENERATED → VALIDATING → VALIDATED
@@ -45,6 +44,7 @@ def run_pipeline(
     layout_preference: str = None,
     spacing_preference: str = None,
     strict: bool = False,
+    mode: str = "api",
 ) -> LetterContext:
     injector = get_injector(injector_backend)
 
@@ -64,7 +64,7 @@ def run_pipeline(
         ctx.config_summary = summary
         print(f"  Config: {summary}")
         print(f"  Calling Claude API...")
-        raw_html = generate_html(design_cfg)
+        raw_html = generate_html(design_cfg, max_retries=ctx.max_attempts, mode=mode)
 
         if not raw_html:
             ctx.reject("Claude returned no valid HTML.")
@@ -175,6 +175,7 @@ def generate_letter(
     fingerprint_store: dict = None,
     strict: bool = False,
     max_retries: int = 4,
+    mode: str = "api",
 ) -> LetterContext:
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     letter_id = f"letter_{letter_index:03d}_{timestamp}"
@@ -197,6 +198,7 @@ def generate_letter(
         layout_preference=layout_preference,
         spacing_preference=spacing_preference,
         strict=strict,
+        mode=mode,
     )
 
 
@@ -209,12 +211,13 @@ def generate_batch(
     spacing_preference: str = None,
     strict: bool = False,
     max_retries: int = 4,
+    mode: str = "api",
 ) -> list:
     print(f"\nStarting batch — {count} letter(s)")
     print(f"Injector: {injector_backend.upper()} | "
           f"Color: {color_preference or 'random'} | "
           f"Layout: {layout_preference or 'random'} | "
-          f"Mode: {'STRICT' if strict else 'standard'} | "
+          f"Mode: {mode.upper()} ({'STRICT' if strict else 'standard'}) | "
           f"Max retries: {max_retries}")
     print("=" * 64)
 
@@ -233,6 +236,7 @@ def generate_batch(
             fingerprint_store=fingerprint_store,
             strict=strict,
             max_retries=max_retries,
+            mode=mode,
         )
         results.append(ctx)
 

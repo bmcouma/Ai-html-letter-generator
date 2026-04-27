@@ -1,5 +1,6 @@
 """
-Pipeline State Machine — Teklini Technologies
+Pipeline State Machine — Manages letter generation workflow with comprehensive audit logging.
+
 Defines the event-driven states for each letter generation run.
 
 Every letter transitions through a fixed state graph:

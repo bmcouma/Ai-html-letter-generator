@@ -1,6 +1,6 @@
 """
-Design Fingerprinting — Teklini Technologies
-Detects visual repetition across generated letters.
+Design Fingerprinting — Detects visual repetition across generated letters.
+
 Rejects outputs that are too similar to previous generations.
 """
 

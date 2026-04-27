@@ -1,6 +1,5 @@
 """
 Test Suite — AI HTML Letter Generator
-Teklini Technologies — github.com/bmcouma
 
 Run with: python -m pytest tests/ -v
 Or:        python tests/run_tests.py

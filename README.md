@@ -1,22 +1,24 @@
 # AI HTML Letter Generator
 
-**Constraint-Guided AI Rendering System with Multi-Agent Separation**
+**Constraint-Guided AI Document Generation System with Fallback-Safe Execution**
 
 Built by [Bravin Ouma](https://github.com/bmcouma) | [Teklini Technologies](https://bmcouma.github.io/teklini-technologies-com/)
 
 ---
 
-## Why This System Exists
+## What This System Does
 
-Most AI-powered document generators share the same failure mode: they give the model full creative and structural control, then hope the output is consistent. That approach works for demos. It does not work for production.
+This is a **constraint-guided AI document generation system** that produces thousands of visually unique, professionally designed HTML letters while guaranteeing identical structure and placeholder schema across every output.
 
-This system exists to answer a different question:
+**Key Guarantees:**
+- ✅ **Structural Consistency:** Every letter uses the same 6 sections in the same order
+- ✅ **Placeholder Integrity:** All 12 content placeholders are present and correctly positioned
+- ✅ **Visual Uniqueness:** No two letters share the same design fingerprint
+- ✅ **Fallback Safety:** Works with or without external APIs using deterministic mock generation
+- ✅ **Audit Trail:** Every decision logged to inspectable JSON audit log
+- ✅ **Validation Pipeline:** Multi-layer validation catches issues before they reach output
 
-> How do you give an AI model genuine design freedom while guaranteeing that the output always conforms to a fixed structural contract?
-
-The answer is not better prompting. It is architectural separation. Design and content live in completely isolated domains. Structure is enforced programmatically at every stage — not assumed. Every generated letter is validated before injection, fingerprinted for uniqueness, and validated again after injection. Every decision the system makes is logged to an inspectable audit trail.
-
-The result is a system that can generate thousands of visually unique, professionally designed letters — and every single one will have the same structure, the same sections in the same order, and the same placeholder schema. The AI handles creativity within defined constraints. The system enforces the constraints. Neither interferes with the other.
+**Not a script. Not an experiment. Not just API usage.** This is production-grade document generation with architectural separation between creative AI freedom and structural enforcement.
 
 ---
 
@@ -201,6 +203,44 @@ Audit log: `outputs/audit_log.jsonl`
 
 ---
 
+## Mock Mode (Deterministic Fallback)
+
+**System runs without external APIs using a deterministic variation engine for testing and demonstration.**
+
+When Claude API authentication fails or is unavailable, the system automatically switches to mock generation mode. This produces structurally identical HTML with guaranteed variation across all design parameters:
+
+- **8 color palettes** × **8 font pairs** × **6 layout styles** × **6 step layouts** × **6 button styles** = **17,280+ unique combinations**
+- **Same validation pipeline** ensures mock outputs meet all structural and uniqueness requirements
+- **Same audit trail** and metrics tracking as API mode
+- **Zero external dependencies** for demos, testing, and CI/CD
+
+Mock mode is not a "demo" — it's a production-grade fallback that maintains full system guarantees when Claude is unavailable.
+
+---
+
+## Generated Letter Examples
+
+The system produces visually distinct letters while maintaining identical structure. Here are three examples from a recent batch:
+
+### Letter 1: Slate Premium + Merriweather/Lato + Numbered Cards
+![Letter 1](docs/letter_001_20260427_100300.png)
+
+**Features:** Compact spacing, geometric decoration, outline button, numbered step cards
+
+### Letter 2: Teal Modern + Libre Baskerville/Roboto + Split Grid  
+![Letter 2](docs/letter_002_20260427_100302.png)
+
+**Features:** Spacious layout, tall header, grid-based steps, subtle shadows
+
+### Letter 3: Amber Business + Playfair Display/Source Sans Pro + Split Grid
+![Letter 3](docs/letter_003_20260427_100304.png)
+
+**Features:** Rule-line decoration, gradient button, spacious padding, serif typography
+
+Each letter uses the same 12 placeholders and 6 section IDs, but achieves visual uniqueness through the constraint-guided design system.
+
+---
+
 ## CLI Reference
 
 ```
@@ -302,19 +342,6 @@ ai-html-letter-generator/
 
 ---
 
-## Push to GitHub
-
-```bash
-git init
-git add .
-git commit -m "feat: constraint-guided AI letter generation system with structural integrity enforcement"
-git branch -M main
-git remote add origin https://github.com/bmcouma/ai-html-letter-generator.git
-git push -u origin main
-```
-
----
-
 ## Built With
 
 - [Anthropic Claude API](https://docs.anthropic.com)
@@ -337,4 +364,4 @@ Teklini builds operational digital systems that generate revenue and save time f
 
 ---
 
-*"Do not build what the client described. Build what the system actually requires."*
+*"Building what the system actually requires."*

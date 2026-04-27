@@ -1,6 +1,6 @@
 """
-HTML Validator — Teklini Technologies
-Enforces the fixed letter structure and verifies placeholder integrity.
+HTML Validator — Enforces fixed letter structure and verifies placeholder integrity.
+
 A letter that fails validation is rejected before it reaches the injector.
 """
 

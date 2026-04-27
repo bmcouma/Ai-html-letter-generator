@@ -1,6 +1,6 @@
 """
-Design Randomizer — Teklini Technologies
-Builds a controlled, unique design configuration for each letter generation.
+Design Randomizer — Builds controlled, unique design configurations for generation.
+
 Claude receives this config. It styles within it. It never invents structure.
 """
 
