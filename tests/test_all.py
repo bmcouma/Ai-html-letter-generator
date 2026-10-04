@@ -65,6 +65,16 @@ VALID_HTML_TEMPLATE = """<!DOCTYPE html>
 
 class TestSchemaValidation:
 
+    def test_mock_mode_does_not_require_api_key(self, monkeypatch):
+        import main
+        from services.claude_service import generate_html
+
+        monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+        assert main.validate_environment("mock") is None
+        html = generate_html({"palette": {"primary": "#111111", "secondary": "#222222", "accent": "#333333", "highlight": "#444444", "bg": "#ffffff", "text": "#000000", "muted": "#666666"}, "font": {"heading": "Inter", "body": "Inter"}, "layout": "minimal-clean", "button_style": "pill-solid", "spacing": {"section_padding": "40px", "element_gap": "20px", "line_height": "1.5"}, "step_layout": "numbered-cards", "german_address": {"street": "Hauptstraße 42", "postcode": "10115", "city": "Berlin", "country": "Deutschland"}, "company_info": {"company_name": "Teklini GmbH", "registration": "HRB 123456", "tax_id": "DE123456789", "founded": "2020"}, "header_height": "standard", "border_radius": "8px", "shadow_intensity": "subtle", "decoration_style": "plain"}, mode="mock")
+        assert "<!DOCTYPE html>" in html
+
     def test_valid_html_passes(self):
         result = validate_structure(VALID_HTML_TEMPLATE)
         assert result.passed, f"Expected pass. Errors: {result.errors}"

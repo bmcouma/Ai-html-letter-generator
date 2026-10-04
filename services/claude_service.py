@@ -7,14 +7,23 @@ Claude generates design and layout only. It never defines content.
 
 import os
 import json
-import anthropic
 from typing import Optional
 
 
 CLAUDE_MODEL = "claude-sonnet-4-5"
 MAX_TOKENS = 8192
 
-CLIENT = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+
+def get_client():
+    """Create the Anthropic client only when an API key is actually available."""
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    if not api_key:
+        return None
+    try:
+        import anthropic
+    except Exception:
+        return None
+    return anthropic.Anthropic(api_key=api_key)
 
 
 SYSTEM_PROMPT = """You are a professional HTML email and letter designer. 
@@ -372,14 +381,20 @@ def generate_html(design_config: dict, max_retries: int = 3, mode: str = "api") 
         print("  Using mock generation (no API call)")
         return mock_generate_html(design_config)
 
-    # Check if API key is available
-    if not os.getenv("ANTHROPIC_API_KEY"):
+    client = get_client()
+    if client is None:
         print("  Claude unavailable → fallback to MOCK generator (deterministic mode)")
+        return mock_generate_html(design_config)
+
+    try:
+        import anthropic
+    except Exception:
+        print("  Claude SDK import failed → fallback to MOCK generator (deterministic mode)")
         return mock_generate_html(design_config)
 
     for attempt in range(1, max_retries + 1):
         try:
-            response = CLIENT.messages.create(
+            response = client.messages.create(
                 model=CLAUDE_MODEL,
                 max_tokens=MAX_TOKENS,
                 system=SYSTEM_PROMPT,

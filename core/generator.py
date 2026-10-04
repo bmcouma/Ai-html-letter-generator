@@ -63,7 +63,8 @@ def run_pipeline(
         ctx.design_config = design_cfg
         ctx.config_summary = summary
         print(f"  Config: {summary}")
-        print(f"  Calling Claude API...")
+        if mode == "api":
+            print("  Calling Claude API...")
         raw_html = generate_html(design_cfg, max_retries=ctx.max_attempts, mode=mode)
 
         if not raw_html:

@@ -1,5 +1,5 @@
 """
-AI HTML Letter Generator
+ConstrainGen — Constraint-Guided AI Document Generation Pipeline
 
 Constraint-guided AI rendering system with structural integrity guarantees.
 Claude API handles design. Content injection is handled by LocalInjector or Manus API.
@@ -9,7 +9,7 @@ Usage:
     python main.py
     python main.py --count 5 --color "Ocean" --layout minimal-clean
     python main.py --count 3 --injector manus --strict --export-audit
-    python main.py --count 10 --max-retries 5 --spacing spacious --export-audit
+    python main.py --mode mock --count 2 --spacing spacious --export-audit
 """
 
 import argparse
@@ -25,8 +25,11 @@ from config.design_presets import COLOR_PALETTES, LAYOUT_STYLES, SPACING_SCALES
 load_dotenv()
 
 
-def validate_environment():
+def validate_environment(mode: str = "api") -> None:
     """Validate required environment variables."""
+    if mode == "mock":
+        return
+
     missing = []
     if not os.getenv("ANTHROPIC_API_KEY"):
         missing.append("ANTHROPIC_API_KEY")
@@ -41,10 +44,10 @@ def validate_environment():
 def print_banner():
     """Print the application banner."""
     print("""
-╔══════════════════════════════════════════════════════════════╗
-║                    AI HTML Letter Generator                   ║
-║        Constraint-guided AI rendering with guarantees        ║
-╚══════════════════════════════════════════════════════════════╝
+==============================================================
+                         ConstrainGen
+ Constraint-Guided AI Document Generation Pipeline
+==============================================================
 """)
 
 
@@ -158,7 +161,7 @@ def interactive_mode() -> dict:
 def parse_args() -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
-        description="AI HTML Letter Generator",
+        description="ConstrainGen: Constraint-Guided AI Document Generation Pipeline",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -166,7 +169,7 @@ Examples:
   python main.py --count 5
   python main.py --count 10 --color "Ocean" --layout minimal-clean --spacing spacious
   python main.py --count 3 --injector manus --strict --export-audit
-  python main.py --count 20 --max-retries 6 --export-audit
+    python main.py --mode mock --count 2 --export-audit
         """,
     )
 
@@ -235,9 +238,9 @@ def get_settings(args: argparse.Namespace) -> dict:
 def main():
     """Main entry point."""
     print_banner()
-    validate_environment()
 
     args = parse_args()
+    validate_environment(args.mode)
 
     if args.dry_run:
         settings = get_settings(args)

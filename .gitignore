@@ -3,6 +3,8 @@
 *.env
 
 # Python
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *.pyo
@@ -15,6 +17,8 @@ build/
 # Outputs (keep directory, ignore generated files)
 outputs/*.html
 outputs/.fingerprints.json
+outputs/batch_metrics_*.json
+outputs/audit_full_*.json
 
 # IDE
 .vscode/
